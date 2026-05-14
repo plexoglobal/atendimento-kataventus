@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta | Automação Comercial Kataventu’s</title>
+  <style>
+    :root {
+      --bg: #fff7ef;
+      --surface: #fffdf9;
+      --surface-2: #fff0df;
+      --ink: #241812;
+      --muted: #7a6b5f;
+      --line: rgba(36, 24, 18, 0.11);
+      --orange: #f47c20;
+      --orange-dark: #ad4c13;
+      --orange-soft: #ffe1c2;
+      --yellow: #ffd166;
+      --green: #4f7d5a;
+      --shadow: 0 24px 80px rgba(94, 49, 18, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 7%, rgba(255, 209, 102, 0.45), transparent 26%),
+        radial-gradient(circle at 92% 16%, rgba(244, 124, 32, 0.20), transparent 30%),
+        linear-gradient(180deg, #fffaf4 0%, var(--bg) 48%, #fff2e4 100%);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    .page { overflow: hidden; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 247, 239, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      box-shadow: 0 12px 22px rgba(244, 124, 32, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(244, 124, 32, 0.10);
+      color: var(--ink);
+    }
+
+    .cta-small {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 15px !important;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(36, 24, 18, 0.16);
+    }
+
+    section {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 84vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      padding: 70px 0 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 249, 0.78);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(244, 124, 32, 0.14);
+    }
+
+    h1 {
+      font-size: clamp(36px, 5.3vw, 72px);
+      line-height: 0.96;
+      letter-spacing: -0.07em;
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    .hero-copy {
+      font-size: clamp(18px, 2vw, 21px);
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 14px 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      border: 1px solid var(--line);
+      transition: 0.25s ease;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .button.primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 18px 38px rgba(244, 124, 32, 0.24);
+      border-color: var(--orange);
+    }
+
+    .button.secondary {
+      background: rgba(255, 253, 249, 0.76);
+      color: var(--ink);
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .hero-visual { position: relative; }
+
+    .phone-card {
+      width: min(390px, 100%);
+      margin-left: auto;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(36, 24, 18, 0.09);
+      border-radius: 40px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      transform: rotate(1deg);
+    }
+
+    .phone-screen {
+      background: #efe6dd;
+      border-radius: 30px;
+      min-height: 560px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.62), transparent 20%),
+        linear-gradient(180deg, #f4ebe2 0%, #eadfd4 100%);
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+
+    .store-id {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, var(--orange), var(--yellow));
+    }
+
+    .store-id strong { display: block; font-size: 14px; }
+    .store-id span { color: var(--muted); font-size: 12px; }
+
+    .pill-status {
+      background: rgba(79, 125, 90, 0.12);
+      color: var(--green);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      letter-spacing: -0.015em;
+      animation: rise 0.8s ease both;
+    }
+
+    .bubble.bot {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top-left-radius: 6px;
+    }
+
+    .bubble.user {
+      background: #dcf8c6;
+      color: var(--ink);
+      border-top-right-radius: 6px;
+      margin-left: auto;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      animation: rise 0.9s ease both;
+    }
+
+    .choice {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mini-board {
+      margin-top: auto;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+      display: grid;
+      gap: 9px;
+      animation: rise 1s ease both;
+    }
+
+    .mini-board strong { font-size: 13px; letter-spacing: -0.02em; }
+    .mini-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; }
+    .mini-row b { color: var(--ink); }
+
+    .block { padding: 72px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      color: var(--orange);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.4vw, 58px);
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+      margin-bottom: 0;
+      max-width: 760px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 430px;
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(94, 49, 18, 0.06);
+      transition: .28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 56px rgba(94, 49, 18, 0.11);
+    }
+
+    .card-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    .flow-wrap {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 6px 4px 28px;
+    }
+
+    .flow-top h2 { color: #fff; }
+    .flow-top p { color: rgba(255,255,255,.62); max-width: 380px; margin: 0; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      min-height: 190px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .step:hover, .step.active {
+      background: #fffaf3;
+      color: var(--ink);
+      transform: translateY(-5px);
+    }
+
+    .step-index { color: rgba(255,255,255,.55); font-size: 13px; font-weight: 800; }
+    .step:hover .step-index, .step.active .step-index { color: var(--orange); }
+    .step strong { display: block; letter-spacing: -0.035em; line-height: 1.08; font-size: 20px; margin-bottom: 8px; }
+    .step span { color: rgba(255,255,255,.6); font-size: 13px; }
+    .step:hover span, .step.active span { color: var(--muted); }
+
+    .demo-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 0.85fr;
+      gap: 17px;
+      align-items: start;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .demo-copy { display: grid; gap: 11px; }
+
+    .demo-card,
+    .demo-summary-card {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(94, 49, 18, 0.05);
+    }
+
+    .demo-summary-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .demo-summary-card small {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .demo-summary-card strong {
+      font-size: 22px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .summary-grid {
+      display: grid;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(244, 124, 32, 0.08);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .summary-line b {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: lowercase;
+      margin-bottom: 13px;
+    }
+
+    .demo-points { display: grid; gap: 10px; }
+
+    .demo-point {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px;
+      border-radius: 17px;
+      background: rgba(36, 24, 18, 0.04);
+    }
+
+    .demo-point-number {
+      width: 25px;
+      height: 25px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex: 0 0 25px;
+    }
+
+    .demo-point strong { display: block; margin-bottom: 3px; font-size: 17px; letter-spacing: -0.02em; }
+    .demo-point p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+
+    .whatsapp-demo {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(94, 49, 18, 0.08);
+    }
+
+    .wa-shell {
+      background: #ece5dd;
+      border-radius: 28px;
+      min-height: 588px;
+      max-height: 728px;
+      border: 1px solid rgba(36, 24, 18, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wa-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      background: #f8f4ee;
+      border-bottom: 1px solid rgba(36, 24, 18, 0.08);
+    }
+
+    .wa-contact { display: flex; gap: 14px; align-items: center; }
+    .wa-avatar { width: 36px; height: 36px; border-radius: 13px; background: linear-gradient(145deg, var(--orange), var(--yellow)); }
+    .wa-contact strong { display: block; font-size: 15px; }
+    .wa-contact span { color: var(--muted); font-size: 13px; }
+
+    .wa-status {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(79, 125, 90, 0.12);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .wa-chat {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 20%),
+        linear-gradient(180deg, #efe8de 0%, #ece5dd 100%);
+    }
+
+    .wa-msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 17px;
+      font-size: 14px;
+      line-height: 1.4;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .wa-msg.bot { background: #fff; border: 1px solid rgba(36, 24, 18, 0.08); border-top-left-radius: 6px; }
+    .wa-msg.user { background: #dcf8c6; border: 1px solid rgba(36, 24, 18, 0.06); border-top-right-radius: 6px; margin-left: auto; }
+
+    .wa-options,
+    .wa-size-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      max-width: 96%;
+    }
+
+    .wa-option,
+    .wa-reset,
+    .wa-human-btn {
+      border: 1px solid rgba(36, 24, 18, 0.1);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px 11px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.22s ease;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .wa-option:hover,
+    .wa-reset:hover,
+    .wa-human-btn:hover { transform: translateY(-1px); background: #fffaf3; }
+
+    .wa-start-btn { background: #dcf8c6; border-top-right-radius: 6px; margin-left: auto; max-width: 92%; }
+    .wa-human-btn { max-width: 82%; background: var(--ink); color: #fff; border-color: var(--ink); border-radius: 999px; text-align: center; }
+
+    .lead-card {
+      background: #fff;
+      border: 1px solid rgba(36, 24, 18, 0.08);
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .lead-card strong { font-size: 14px; }
+    .lead-card span { color: var(--muted); font-size: 12px; }
+    .lead-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .lead-pill { background: rgba(244, 124, 32, 0.10); color: var(--orange-dark); padding: 8px; border-radius: 12px; font-size: 12px; }
+
+    .wa-footer {
+      padding: 11px 14px;
+      border-top: 1px solid rgba(36, 24, 18, 0.08);
+      background: #f8f4ee;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wa-footer-note { color: var(--muted); font-size: 13px; }
+    .wa-reset { background: var(--ink); color: #fff; border-color: var(--ink); border-radius: 999px; padding: 10px 13px; white-space: nowrap; text-align: center; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .scope-list { display: grid; gap: 10px; }
+
+    .scope-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--line);
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 8px;
+      background: rgba(79, 125, 90, 0.13);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    .scope-item strong { display: block; font-size: 15px; margin-bottom: 3px; letter-spacing: -0.02em; }
+    .scope-item span { color: var(--muted); font-size: 13px; display: block; }
+
+    .system-card {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .system-diagram { margin-top: 18px; display: grid; gap: 10px; }
+
+    .system-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(36, 24, 18, 0.04);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .system-row.main { background: var(--ink); color: #fff; }
+    .system-icon { width: 24px; height: 24px; border-radius: 9px; background: var(--orange-soft); flex: 0 0 24px; }
+    .system-row.main .system-icon { background: #fffaf3; }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: .28s ease;
+    }
+
+    .price-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .price-card.recommended { background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+
+    .tag {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(244, 124, 32, 0.12);
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 850;
+      margin-bottom: 18px;
+    }
+
+    .recommended .tag { background: rgba(255,255,255,.12); color: #fff; }
+    .price-card h3 { font-size: 28px; letter-spacing: -0.055em; margin-bottom: 8px; }
+    .price-card .sub { color: var(--muted); font-size: 14px; min-height: 42px; }
+    .recommended .sub, .recommended li, .recommended .monthly { color: rgba(255,255,255,.67); }
+
+    .price { font-size: 32px; letter-spacing: -0.065em; font-weight: 850; margin: 24px 0 4px; }
+    .monthly { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+    ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 10px; }
+
+    li {
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    li::before { content: "•"; color: var(--orange); font-weight: 900; }
+    .recommended li::before { color: var(--orange-soft); }
+
+    .assumptions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .quiet-card {
+      border-radius: var(--radius-xl);
+      background: rgba(255, 253, 249, 0.62);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+
+    .quiet-card h3 { font-size: 26px; letter-spacing: -0.05em; margin-bottom: 14px; }
+
+    .final-cta { padding: 80px 0 100px; }
+
+    .cta-panel {
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 78% 20%, rgba(244, 124, 32, .24), transparent 28%),
+        var(--ink);
+      color: #fff;
+      padding: clamp(28px, 6vw, 68px);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-panel h2 { color: #fff; margin-bottom: 18px; }
+    .cta-panel p { color: rgba(255,255,255,.70); font-size: 17px; max-width: 680px; }
+
+    .mobile-only { display: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 1080px) {
+      .nav-links { font-size: 13px; gap: 2px; }
+      .nav-links a { padding: 8px 9px; }
+    }
+
+    @media (max-width: 980px) {
+      .hero, .split, .demo-wrap { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .phone-card { margin: 0 auto; }
+      .grid-3, .pricing, .assumptions { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .step { min-height: auto; gap: 18px; }
+      .section-head, .flow-top { display: grid; align-items: start; }
+      .nav-links { display: none; }
+      .mobile-only { display: inline-flex; }
+      .wa-shell { min-height: 620px; max-height: none; }
+    }
+
+    @media (max-width: 540px) {
+      section, .nav-inner { width: min(100% - 24px, var(--max)); }
+      .hero { min-height: auto; }
+      h1 { font-size: 42px; }
+      .hero-copy { font-size: 17px; }
+      .phone-card { width: min(100%, 340px); }
+      .phone-screen { min-height: 520px; padding: 16px; }
+      .block { padding: 48px 0; }
+      .flow-wrap, .system-card, .quiet-card, .price-card, .cta-panel, .demo-card, .whatsapp-demo { border-radius: 26px; }
+      .whatsapp-demo { padding: 12px; }
+      .wa-shell { border-radius: 22px; min-height: 620px; }
+      .wa-footer { align-items: flex-start; flex-direction: column; }
+      .lead-card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand" aria-label="Início">
+          <span class="brand-mark">K</span>
+          <span>proposta comercial</span>
+        </a>
+        <div class="nav-links">
+          <a href="#solucao">Solução</a>
+          <a href="#fluxo">Fluxo</a>
+          <a href="#demo">Demo</a>
+          <a href="#escopo">Escopo</a>
+          <a href="#investimento">Planos</a>
+          <a class="cta-small" href="#proximos-passos">Próximos passos</a>
+        </div>
+        <a class="button secondary mobile-only" href="#investimento">Ver planos</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Automação comercial para Kataventu’s</div>
+        <h1>mais agilidade no WhatsApp, mais tranquilidade para fechar.</h1>
+        <p class="hero-copy">Uma automação para receber leads vindos de anúncios, explicar serviços, qualificar o evento e deixar o atendimento humano entrar apenas quando a conversa já estiver pronta para orçamento ou fechamento.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#investimento">Ver planos →</a>
+          <a class="button secondary" href="#demo">Testar demo</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Simulação do atendimento no WhatsApp">
+        <div class="phone-card">
+          <div class="phone-screen">
+            <div class="screen-top">
+              <div class="store-id">
+                <div class="avatar"></div>
+                <div>
+                  <strong>Kataventu’s</strong>
+                  <span>WhatsApp</span>
+                </div>
+              </div>
+              <span class="pill-status">online</span>
+            </div>
+            <div class="bubble user">Oi! Vi o anúncio da recreação para festa infantil.</div>
+            <div class="bubble bot">Oi! Que legal 😊 Me conta a data, cidade e idade das crianças?</div>
+            <div class="bubble user">Será em Campinas, dia 20, crianças de 4 a 8 anos.</div>
+            <div class="bubble bot">Perfeito. Para esse perfil, a recreação com brincadeiras e gincanas costuma funcionar muito bem.</div>
+            <div class="choice-grid">
+              <div class="choice">Recreação</div>
+              <div class="choice">Gourmet</div>
+              <div class="choice">Infláveis</div>
+              <div class="choice">Pacote completo</div>
+            </div>
+            <div class="mini-board">
+              <strong>Lead qualificado</strong>
+              <div class="mini-row"><span>Serviço</span><b>Recreação</b></div>
+              <div class="mini-row"><span>Evento</span><b>Festa infantil</b></div>
+              <div class="mini-row"><span>Status</span><b>Pronto para orçamento</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="solucao">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">A oportunidade</div>
+          <h2>pré-atendimento que acolhe, explica e organiza a demanda.</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-number">1</div>
+          <h3>Lead chega pelo anúncio</h3>
+          <p>A pessoa entra no WhatsApp interessada em recreação, gourmet, infláveis ou uma solução para o evento.</p>
+        </article>
+        <article class="card">
+          <div class="card-number">2</div>
+          <h3>Atendimento inicial guiado</h3>
+          <p>A automação entende o contexto, tira dúvidas e coleta as informações essenciais do evento.</p>
+        </article>
+        <article class="card">
+          <div class="card-number">3</div>
+          <h3>Fechamento mais organizado</h3>
+          <p>O time humano recebe uma conversa mais qualificada, com serviço, data, local e perfil do público.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="fluxo">
+      <div class="flow-wrap">
+        <div class="flow-top">
+          <div>
+            <div class="section-kicker">Jornada comercial</div>
+            <h2>fluxo de atendimento</h2>
+          </div>
+        </div>
+
+        <div class="flow" id="flowSteps">
+          <div class="step active">
+            <div class="step-index">01</div>
+            <div><strong>Entrada do lead</strong><span>Cliente chega pelo WhatsApp a partir das campanhas.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-index">02</div>
+            <div><strong>Entendimento</strong><span>Automação identifica serviço, data, cidade, idade das crianças e tipo de evento.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-index">03</div>
+            <div><strong>Explicação</strong><span>O atendimento apresenta opções como recreação, gourmet, infláveis ou pacote completo.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-index">04</div>
+            <div><strong>Fechamento</strong><span>O humano entra quando a conversa já tem contexto e intenção clara.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="demo">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Demo interativa</div>
+          <h2>Teste a automação na prática</h2>
+        </div>
+      </div>
+
+      <div class="demo-wrap">
+        <div class="demo-copy">
+          <div class="demo-card">
+            <span class="demo-badge">simulação de atendimento</span>
+            <div class="demo-points">
+              <div class="demo-point">
+                <span class="demo-point-number">1</span>
+                <div>
+                  <strong>Lead interessado</strong>
+                  <p>A demo começa com uma mensagem vinda de um anúncio de festa infantil.</p>
+                </div>
+              </div>
+              <div class="demo-point">
+                <span class="demo-point-number">2</span>
+                <div>
+                  <strong>Perguntas essenciais</strong>
+                  <p>O atendimento coleta data, cidade, número de crianças e interesse.</p>
+                </div>
+              </div>
+              <div class="demo-point">
+                <span class="demo-point-number">3</span>
+                <div>
+                  <strong>Explicação do serviço</strong>
+                  <p>A conversa apresenta o pacote mais adequado com linguagem simples.</p>
+                </div>
+              </div>
+              <div class="demo-point">
+                <span class="demo-point-number">4</span>
+                <div>
+                  <strong>Lead pronto</strong>
+                  <p>A conversa termina organizada para orçamento ou fechamento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="whatsapp-demo">
+          <div class="wa-shell">
+            <div class="wa-topbar">
+              <div class="wa-contact">
+                <div class="wa-avatar"></div>
+                <div>
+                  <strong>Kataventu’s</strong>
+                  <span>WhatsApp</span>
+                </div>
+              </div>
+              <div class="wa-status">online</div>
+            </div>
+
+            <div class="wa-chat" id="waChat">
+              <div class="wa-msg bot">Clique na mensagem abaixo para iniciar a demo:</div>
+              <div class="wa-options single" id="categoryOptions">
+                <button class="wa-option wa-start-btn" type="button" data-action="start-demo">Oi! Vi o anúncio de recreação para festa infantil e queria saber como funciona.</button>
+              </div>
+            </div>
+
+            <div class="wa-footer">
+              <span class="wa-footer-note">Simule o atendimento de um lead vindo de campanha.</span>
+              <button class="wa-reset" id="resetDemo" type="button">reiniciar demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="escopo">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Escopo recomendado</div>
+          <h2>primeira fase:</h2>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="system-card">
+          <div class="section-kicker">Base de atendimento</div>
+          <h3 style="font-size: 32px; letter-spacing: -0.055em; line-height: 1.05; margin-bottom: 10px;">serviços, perguntas e respostas organizados para o WhatsApp.</h3>
+          <p style="color: var(--muted); margin-bottom: 0;">A automação usa o contexto da Kataventu’s como base para explicar serviços, entender o evento e direcionar o lead com mais clareza.</p>
+          <div class="system-diagram">
+            <div class="system-row main"><span class="system-icon"></span> WhatsApp / leads de campanhas</div>
+            <div class="system-row"><span class="system-icon"></span> Recreação / brincadeiras / gincanas</div>
+            <div class="system-row"><span class="system-icon"></span> Kataventu’s Gourmet / alimentação de festa</div>
+            <div class="system-row"><span class="system-icon"></span> Brinquedos infláveis / atrações para eventos</div>
+            <div class="system-row"><span class="system-icon"></span> Qualificação / data / cidade / público / pacote</div>
+          </div>
+        </div>
+
+        <div class="scope-list">
+          <div class="scope-item"><span class="check">✓</span><div><strong>Mapeamento do atendimento atual</strong><span>Entender dúvidas recorrentes e informações necessárias para orçamento.</span></div></div>
+          <div class="scope-item"><span class="check">✓</span><div><strong>Desenho da jornada automatizada</strong><span>Entrada do lead, qualificação, explicação dos serviços e direcionamento.</span></div></div>
+          <div class="scope-item"><span class="check">✓</span><div><strong>Base de conhecimento comercial</strong><span>Organização dos serviços, argumentos, perguntas e respostas.</span></div></div>
+          <div class="scope-item"><span class="check">✓</span><div><strong>Configuração no WhatsApp</strong><span>Fluxo ou agente para pré-atendimento dos leads de anúncios.</span></div></div>
+          <div class="scope-item"><span class="check">✓</span><div><strong>Resumo da conversa</strong><span>Informações organizadas para continuidade comercial.</span></div></div>
+          <div class="scope-item"><span class="check">✓</span><div><strong>Testes e ajustes</strong><span>Validação do atendimento com cenários reais.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="investimento">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Investimento</div>
+          <h2>Planos</h2>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <article class="price-card">
+          <span class="tag">Básico</span>
+          <h3>Automação inicial</h3>
+          <p class="sub">Para organizar a primeira resposta e reduzir atendimentos repetitivos.</p>
+          <div class="price">R$ 2.500</div>
+          <div class="monthly">+ R$ 500/mês</div>
+          <ul>
+            <li>Fluxo robótico de atendimento</li>
+            <li>Menus e respostas pré-configuradas</li>
+            <li>Coleta de dados do evento</li>
+            <li>Explicação básica dos serviços</li>
+            <li>Encaminhamento para orçamento</li>
+          </ul>
+        </article>
+
+        <article class="price-card recommended">
+          <span class="tag">Recomendado</span>
+          <h3>Agente de IA</h3>
+          <p class="sub">Para conversas mais naturais, personalizadas e com mais contexto.</p>
+          <div class="price">R$ 3.700</div>
+          <div class="monthly">+ R$ 1.100/mês</div>
+          <ul>
+            <li>Agente conversacional com IA</li>
+            <li>Base de conhecimento da Kataventu’s</li>
+            <li>Qualificação personalizada</li>
+            <li>Explicação natural dos serviços</li>
+            <li>Resumo comercial da conversa</li>
+            <li>Ajustes e evolução mensal</li>
+          </ul>
+        </article>
+
+        <article class="price-card">
+          <span class="tag">Avançado</span>
+          <h3>IA + CRM</h3>
+          <p class="sub">Para gerir leads, etapas e passagem do automático para humano.</p>
+          <div class="price">R$ 5.000</div>
+          <div class="monthly">+ R$ 1.500/mês</div>
+          <ul>
+            <li>Agente de IA conversacional</li>
+            <li>CRM integrado ao WhatsApp</li>
+            <li>Pipeline de leads e status</li>
+            <li>Divisão automático / humano</li>
+            <li>Histórico e tags comerciais</li>
+            <li>Visão gerencial da operação</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta" id="proximos-passos">
+      <div class="cta-panel">
+        <div class="section-kicker">Próximos passos</div>
+        <h2>vamos começar?</h2>
+        <p>Após a aprovação, agendamos a reunião de kick-off, mapeamos o atendimento atual da Kataventu’s e damos início à configuração da automação no WhatsApp.</p>
+        <a class="button primary" style="background:#fffaf3;color:var(--ink);border-color:#fffaf3;margin-top:12px;" href="https://wa.me/+5511919369890?text=Quero%20avançar%20com%20a%20proposta%20de%20automação%20para%20Kataventu's" target="_blank" rel="noreferrer">Avançar no WhatsApp →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const steps = document.querySelectorAll('.step');
+    steps.forEach((step) => {
+      step.addEventListener('click', () => {
+        steps.forEach((s) => s.classList.remove('active'));
+        step.classList.add('active');
+      });
+    });
+
+    const waChat = document.getElementById('waChat');
+    const resetDemo = document.getElementById('resetDemo');
+
+    const demoState = {
+      service: null,
+      eventType: null,
+      eventDate: null,
+      city: null,
+      children: null
+    };
+
+    function addMessage(text, sender = 'bot') {
+      const msg = document.createElement('div');
+      msg.className = `wa-msg ${sender}`;
+      msg.innerHTML = text;
+      waChat.appendChild(msg);
+      waChat.scrollTop = waChat.scrollHeight;
+      return msg;
+    }
+
+    function addTypingThen(callback) {
+      const typing = addMessage('digitando...', 'bot');
+      typing.style.color = '#736b60';
+      typing.style.fontStyle = 'italic';
+      setTimeout(() => {
+        typing.remove();
+        callback();
+      }, 420);
+    }
+
+    function disableCurrentOptions() {
+      waChat.querySelectorAll('.wa-option, .wa-human-btn').forEach((btn) => {
+        btn.disabled = true;
+        btn.style.opacity = '0.55';
+        btn.style.pointerEvents = 'none';
+      });
+    }
+
+    function renderOptions(options) {
+      const wrap = document.createElement('div');
+      wrap.className = 'wa-options';
+      wrap.innerHTML = options.map((option) => `
+        <button class="wa-option" type="button" data-action="${option.action}" data-value="${option.value}">${option.label}</button>
+      `).join('');
+      waChat.appendChild(wrap);
+      waChat.scrollTop = waChat.scrollHeight;
+    }
+
+    function renderLeadCard() {
+      const card = document.createElement('div');
+      card.className = 'lead-card';
+      card.innerHTML = `
+        <strong>Resumo da conversa</strong>
+        <div class="lead-card-grid">
+          <div class="lead-pill">Serviço: ${demoState.service}</div>
+          <div class="lead-pill">Evento: ${demoState.eventType}</div>
+          <div class="lead-pill">Data: ${demoState.eventDate}</div>
+          <div class="lead-pill">Cidade: ${demoState.city}</div>
+          <div class="lead-pill">Crianças: ${demoState.children}</div>
+          <div class="lead-pill">Status: orçamento</div>
+        </div>
+      `;
+      waChat.appendChild(card);
+      waChat.scrollTop = waChat.scrollHeight;
+    }
+
+    function startDemo() {
+      disableCurrentOptions();
+      addMessage('Oi! Vi o anúncio de recreação para festa infantil e queria saber como funciona.', 'user');
+      addTypingThen(() => {
+        addMessage('Oi! Que alegria falar com você 😊 A Kataventu’s leva recreação, brincadeiras e experiências para deixar a festa mais leve, segura e divertida. Qual tipo de evento você está organizando?', 'bot');
+        renderOptions([
+          { label: 'Aniversário infantil', action: 'event-type', value: 'Aniversário infantil' },
+          { label: 'Evento em condomínio', action: 'event-type', value: 'Evento em condomínio' },
+          { label: 'Evento escolar', action: 'event-type', value: 'Evento escolar' }
+        ]);
+      });
+    }
+
+    function handleEventType(value) {
+      demoState.eventType = value;
+      disableCurrentOptions();
+      addMessage(value, 'user');
+      addTypingThen(() => {
+        addMessage('Perfeito. Para eu entender melhor, qual é a data prevista?', 'bot');
+        renderOptions([
+          { label: 'Próximo sábado', action: 'event-date', value: 'Próximo sábado' },
+          { label: 'Daqui 2 semanas', action: 'event-date', value: 'Daqui 2 semanas' },
+          { label: 'Ainda vou definir', action: 'event-date', value: 'A definir' }
+        ]);
+      });
+    }
+
+    function handleEventDate(value) {
+      demoState.eventDate = value;
+      disableCurrentOptions();
+      addMessage(value, 'user');
+      addTypingThen(() => {
+        addMessage('Ótimo. E a festa será em qual cidade?', 'bot');
+        renderOptions([
+          { label: 'São Paulo', action: 'city', value: 'São Paulo' },
+          { label: 'Campinas', action: 'city', value: 'Campinas' },
+          { label: 'Interior de SP', action: 'city', value: 'Interior de SP' }
+        ]);
+      });
+    }
+
+    function handleCity(value) {
+      demoState.city = value;
+      disableCurrentOptions();
+      addMessage(value, 'user');
+      addTypingThen(() => {
+        addMessage('Legal. Aproximadamente quantas crianças vão participar?', 'bot');
+        renderOptions([
+          { label: 'Até 15 crianças', action: 'children', value: 'Até 15' },
+          { label: 'De 15 a 30 crianças', action: 'children', value: '15 a 30' },
+          { label: 'Mais de 30 crianças', action: 'children', value: 'Mais de 30' }
+        ]);
+      });
+    }
+
+    function handleChildren(value) {
+      demoState.children = value;
+      disableCurrentOptions();
+      addMessage(value, 'user');
+      addTypingThen(() => {
+        addMessage('Perfeito. Para esse perfil, a recreação com brincadeiras, jogos e gincanas costuma funcionar muito bem. Também dá para complementar com brinquedos infláveis ou Kataventu’s Gourmet, se você quiser uma experiência mais completa.', 'bot');
+        renderOptions([
+          { label: 'Quero só recreação', action: 'service', value: 'Recreação' },
+          { label: 'Quero recreação + infláveis', action: 'service', value: 'Recreação + infláveis' },
+          { label: 'Quero pacote completo', action: 'service', value: 'Pacote completo' }
+        ]);
+      });
+    }
+
+    function handleService(value) {
+      demoState.service = value;
+      disableCurrentOptions();
+      addMessage(value, 'user');
+      addTypingThen(() => {
+        addMessage('Boa escolha 😊 Já organizei as principais informações para seguirmos com valores, disponibilidade e melhor formato para o seu evento.', 'bot');
+        renderLeadCard();
+        const button = document.createElement('button');
+        button.className = 'wa-human-btn';
+        button.type = 'button';
+        button.textContent = 'continuar para orçamento';
+        button.addEventListener('click', () => {
+          button.disabled = true;
+          button.style.opacity = '0.6';
+          addMessage('Continuar para orçamento', 'user');
+          addTypingThen(() => addMessage('Perfeito. Vou seguir com as próximas informações para montar a melhor proposta para você.', 'bot'));
+        });
+        waChat.appendChild(button);
+        waChat.scrollTop = waChat.scrollHeight;
+      });
+    }
+
+    function resetDemoFlow() {
+      demoState.service = null;
+      demoState.eventType = null;
+      demoState.eventDate = null;
+      demoState.city = null;
+      demoState.children = null;
+      waChat.innerHTML = '';
+      addMessage('Clique na mensagem abaixo para iniciar a demo:', 'bot');
+      renderOptions([
+        { label: 'Oi! Vi o anúncio de recreação para festa infantil e queria saber como funciona.', action: 'start-demo', value: 'start' }
+      ]);
+    }
+
+    waChat.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-action]');
+      if (!btn || btn.disabled) return;
+
+      const action = btn.dataset.action;
+      const value = btn.dataset.value;
+
+      if (action === 'start-demo') startDemo();
+      if (action === 'event-type') handleEventType(value);
+      if (action === 'event-date') handleEventDate(value);
+      if (action === 'city') handleCity(value);
+      if (action === 'children') handleChildren(value);
+      if (action === 'service') handleService(value);
+    });
+
+    if (resetDemo) resetDemo.addEventListener('click', resetDemoFlow);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.animate([
+            { opacity: 0, transform: 'translateY(18px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], {
+            duration: 650,
+            easing: 'cubic-bezier(.2,.8,.2,1)',
+            fill: 'both'
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card, .price-card, .scope-item, .quiet-card, .system-card, .demo-card, .demo-summary-card, .whatsapp-demo').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
